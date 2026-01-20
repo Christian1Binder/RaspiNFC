@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="mb-4">Zeiterfassung: {{ employee.first_name }} {{ employee.last_name }}</h2>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">Statistik</h5>
+        <p class="card-text">
+            Soll-Stunden pro Woche: {{ 41 if employee.is_41_hours else 40 }}<br>
+            <!-- Hier könnten später berechnete Überstunden stehen -->
+        </p>
+    </div>
+</div>
+
+<h3>Protokoll</h3>
+<table class="table table-sm">
+    <thead>
+        <tr>
+            <th>Zeitstempel</th>
+            <th>Typ</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for log in logs %}
+        <tr>
+            <td>{{ log.timestamp.strftime('%d.%m.%Y %H:%M:%S') }}</td>
+            <td>
+                {% if log.log_type == 'KOMMEN' %}<span class="badge bg-success">KOMMEN</span>
+                {% elif log.log_type == 'GEHEN' %}<span class="badge bg-danger">GEHEN</span>
+                {% elif 'PAUSE' in log.log_type %}<span class="badge bg-warning text-dark">{{ log.log_type }}</span>
+                {% else %}<span class="badge bg-info">{{ log.log_type }}</span>{% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

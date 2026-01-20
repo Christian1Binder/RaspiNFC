@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="mb-4">Abwesenheiten: {{ employee.first_name }} {{ employee.last_name }}</h2>
+
+<div class="card mb-4">
+    <div class="card-header">Neue Abwesenheit eintragen</div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="row">
+                <div class="col-md-3">
+                    <label for="absence_type" class="form-label">Typ</label>
+                    <select class="form-select" id="absence_type" name="absence_type" required>
+                        <option value="Urlaub">Urlaub</option>
+                        <option value="Krankheit">Krankheit</option>
+                        <option value="Lehrgang">Lehrgang</option>
+                        <option value="Übung">Übung</option>
+                        <option value="Sonstiges">Sonstiges</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="start_date" class="form-label">Start</label>
+                    <input type="date" class="form-control" id="start_date" name="start_date" required>
+                </div>
+                <div class="col-md-3">
+                    <label for="end_date" class="form-label">Ende</label>
+                    <input type="date" class="form-control" id="end_date" name="end_date" required>
+                </div>
+                <div class="col-md-3 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary w-100">Hinzufügen</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<h3>Historie</h3>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Typ</th>
+            <th>Von</th>
+            <th>Bis</th>
+            <th>Aktion</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for absence in absences %}
+        <tr>
+            <td>{{ absence.absence_type }}</td>
+            <td>{{ absence.start_date.strftime('%d.%m.%Y') }}</td>
+            <td>{{ absence.end_date.strftime('%d.%m.%Y') }}</td>
+            <td>
+                <form action="{{ url_for('main.delete_absence', id=absence.id) }}" method="POST" onsubmit="return confirm('Wirklich löschen?');">
+                    <button type="submit" class="btn btn-sm btn-danger">Löschen</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

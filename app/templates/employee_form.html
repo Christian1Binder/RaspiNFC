@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>{{ 'Mitarbeiter bearbeiten' if employee else 'Neuer Mitarbeiter' }}</h2>
+<form method="POST">
+    <div class="mb-3">
+        <label for="first_name" class="form-label">Vorname</label>
+        <input type="text" class="form-control" id="first_name" name="first_name" value="{{ employee.first_name if employee else '' }}" required>
+    </div>
+    <div class="mb-3">
+        <label for="last_name" class="form-label">Nachname</label>
+        <input type="text" class="form-control" id="last_name" name="last_name" value="{{ employee.last_name if employee else '' }}" required>
+    </div>
+    <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" class="form-control" id="email" name="email" value="{{ employee.email if employee else '' }}" required>
+    </div>
+    <div class="mb-3">
+        <label for="personnel_number" class="form-label">Personalnummer</label>
+        <input type="number" class="form-control" id="personnel_number" name="personnel_number" value="{{ employee.personnel_number if employee else '' }}" required>
+    </div>
+    <div class="mb-3">
+        <label for="nfc_id" class="form-label">NFC-ID</label>
+        <input type="text" class="form-control" id="nfc_id" name="nfc_id" value="{{ employee.nfc_id if employee else '' }}">
+        <div class="form-text">Kann auch später durch Scan am Terminal zugewiesen werden (TODO).</div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Wochenstunden</label>
+        <div class="form-check">
+            <input class="form-check-input" type="radio" name="hours" id="hours40" value="40" {{ 'checked' if (employee and employee.is_40_hours) or not employee else '' }}>
+            <label class="form-check-label" for="hours40">40 Stunden</label>
+        </div>
+        <div class="form-check">
+            <input class="form-check-input" type="radio" name="hours" id="hours41" value="41" {{ 'checked' if employee and employee.is_41_hours else '' }}>
+            <label class="form-check-label" for="hours41">41 Stunden</label>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-success">Speichern</button>
+    <a href="{{ url_for('main.dashboard') }}" class="btn btn-secondary">Abbrechen</a>
+</form>
+{% endblock %}
